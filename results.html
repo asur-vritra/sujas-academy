@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Result Management</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#eef5ff;
+padding:20px;
+}
+
+h1{
+text-align:center;
+color:#1565c0;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+input{
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+margin:5px;
+}
+
+.student{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px;
+margin-top:10px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.marks{
+width:100px;
+}
+
+.save{
+background:#1976d2;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Result Management</h1>
+
+<div class="box">
+
+<label>Test Name:</label><br>
+<input id="testName" placeholder="Weekly Test 1">
+
+<br><br>
+
+<label>Date:</label><br>
+<input type="date" id="testDate">
+
+<br><br>
+
+<label>Maximum Marks:</label><br>
+<input id="maxMarks" value="100">
+
+<div id="students"></div>
+
+<button class="save" onclick="saveResults()">
+Save All Results
+</button>
+
+</div>
+
+<script>
+
+const resultData = {};
+
+document.getElementById("testDate").value =
+new Date().toISOString().split("T")[0];
+
+async function loadStudents(){
+
+const response =
+await fetch("/students");
+
+const students =
+await response.json();
+
+let html = "";
+
+students
+.filter(s => s.role === "student")
+.forEach(student => {
+
+html += `
+<div class="student">
+
+<div>
+<b>${student.name}</b><br>
+${student.id}
+</div>
+
+<div>
+
+<input
+class="marks"
+type="number"
+placeholder="Marks"
+oninput="
+resultData['${student.id}']=this.value
+">
+
+</div>
+
+</div>
+`;
+
+});
+
+document.getElementById("students").innerHTML =
+html;
+
+}
+
+async function saveResults(){
+
+const test =
+document.getElementById("testName").value;
+
+const date =
+document.getElementById("testDate").value;
+
+const maxMarks =
+document.getElementById("maxMarks").value;
+
+if(!test){
+alert("Enter Test Name");
+return;
+}
+
+for(const studentId in resultData){
+
+await fetch("/add-result",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+studentId,
+test,
+date,
+maxMarks,
+marks:resultData[studentId]
+})
+});
+
+}
+
+alert("Results Saved Successfully");
+
+}
+
+loadStudents();
+
+</script>
+
+</body>
+</html>

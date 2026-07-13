@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sujas Academy Admin Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#eef5ff;
+margin:0;
+padding:20px;
+}
+
+h1{
+text-align:center;
+color:#1565c0;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:10px;
+border:1px solid #ccc;
+border-radius:8px;
+box-sizing:border-box;
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#1976d2;
+color:white;
+margin:4px;
+}
+
+button:hover{
+opacity:.9;
+}
+
+.top-buttons{
+text-align:center;
+margin-bottom:20px;
+}
+
+.student{
+background:#fafafa;
+border:1px solid #ddd;
+border-radius:10px;
+padding:15px;
+margin-top:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:5px;
+}
+
+.deleteBtn{
+background:#d32f2f;
+}
+
+.viewBtn{
+background:#388e3c;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin-bottom:20px;
+}
+
+.stat-card{
+background:linear-gradient(135deg,#42a5f5,#1976d2);
+color:white;
+padding:20px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0,0,0,.15);
+}
+
+.stat-card h2{
+margin:0;
+font-size:32px;
+}
+
+.stat-card p{
+margin-top:10px;
+font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sujas Academy Admin Dashboard</h1>
+<div class="stats">
+
+<div class="stat-card">
+<h2 id="totalStudents">0</h2>
+<p>Total Students</p>
+</div>
+
+<div class="stat-card">
+<h2 id="presentToday">0</h2>
+<p>Present Today</p>
+</div>
+
+<div class="stat-card">
+<h2 id="absentToday">0</h2>
+<p>Absent Today</p>
+</div>
+
+<div class="stat-card">
+<h2 id="totalDue">₹0</h2>
+<p>Total Fees Due</p>
+</div>
+
+</div>
+
+<div class="top-buttons">
+
+<button onclick="window.location.href='attendance.html'">
+Attendance
+</button>
+
+<button onclick="window.location.href='change-password.html'">
+Change Password
+</button>
+
+<button onclick="window.location.href='notices.html'">
+Manage Notices
+</button>
+
+<button onclick="window.location.href='results.html'">
+Results
+</button>
+
+<button onclick="window.location.href='fees.html'">
+Fees
+</button>
+
+<button onclick="alert('Notes Module Coming Soon')">
+Notes
+</button>
+
+</div>
+
+<div class="box">
+
+<h2>Add Student</h2>
+
+<input
+id="name"
+placeholder="Student Name">
+
+<input
+id="username"
+placeholder="Username">
+
+<input
+id="password"
+placeholder="Password">
+
+<button onclick="addStudent()">
+Add Student
+</button>
+
+</div>
+
+<div class="box">
+
+<h2>Students</h2>
+
+<input
+id="search"
+placeholder="Search Student..."
+onkeyup="searchStudents()">
+
+<div id="students"></div>
+
+</div>
+
+<script>
+
+async function loadStudents(){
+
+const response =
+await fetch("/students");
+
+const students =
+await response.json();
+
+let html = "";
+
+students
+.filter(s => s.role === "student")
+.forEach(student => {
+
+html += `
+<div class="student">
+
+<div>
+
+<b>${student.name}</b>
+
+<br>
+
+Username:
+${student.username}
+
+<br>
+
+ID:
+${student.id}
+
+</div>
+
+<div class="actions">
+
+<button
+class="viewBtn"
+onclick="viewStudent('${student.id}')">
+View
+</button>
+
+<button
+class="deleteBtn"
+onclick="deleteStudent('${student.id}')">
+Delete
+</button>
+
+</div>
+
+</div>
+`;
+
+});
+
+document.getElementById("students").innerHTML =
+html;
+
+}
+
+function searchStudents(){
+
+const value =
+document
+.getElementById("search")
+.value
+.toLowerCase();
+
+document
+.querySelectorAll(".student")
+.forEach(card => {
+
+card.style.display =
+card.innerText
+.toLowerCase()
+.includes(value)
+? "flex"
+: "none";
+
+});
+
+}
+
+function viewStudent(id){
+
+window.location.href =
+"student-details.html?id=" + id;
+
+}
+
+async function addStudent(){
+
+const name =
+document.getElementById("name").value;
+
+const username =
+document.getElementById("username").value;
+
+const password =
+document.getElementById("password").value;
+
+if(!name || !username || !password){
+
+alert("Fill all fields");
+return;
+
+}
+
+await fetch("/add-student",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+name,
+username,
+password
+
+})
+
+});
+
+document.getElementById("name").value="";
+document.getElementById("username").value="";
+document.getElementById("password").value="";
+
+alert("Student Added");
+
+loadStudents();
+
+}
+
+async function deleteStudent(id){
+
+if(!confirm("Delete Student?"))
+return;
+
+await fetch("/delete-student",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+id
+})
+
+});
+
+loadStudents();
+
+}
+
+async function loadStats(){
+
+const response =
+await fetch("/dashboard-stats");
+
+const data =
+await response.json();
+
+document.getElementById("totalStudents").innerText =
+data.totalStudents || 0;
+
+document.getElementById("presentToday").innerText =
+data.presentToday || 0;
+
+document.getElementById("absentToday").innerText =
+data.absentToday || 0;
+
+document.getElementById("totalDue").innerText =
+"₹" + (data.totalFeesDue || 0);
+
+}
+
+loadStats();
+loadStudents();
+
+</script>
+
+</body>
+</html>

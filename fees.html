@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Fees Management</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef5ff;
+padding:20px;
+}
+
+h1{
+text-align:center;
+color:#1565c0;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.student{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px;
+margin-top:10px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+input{
+padding:8px;
+width:100px;
+}
+
+.save{
+background:#1976d2;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Fees Management</h1>
+
+<div class="box">
+
+<label>Total Fees For All Students:</label>
+<input
+id="totalFees"
+type="number"
+value="20000">
+
+<div id="students"></div>
+
+<button
+class="save"
+onclick="saveFees()">
+Save All Fees
+</button>
+
+</div>
+
+<script>
+
+const feesData = {};
+
+async function loadStudents(){
+
+const response =
+await fetch("/students");
+
+const students =
+await response.json();
+
+let html = "";
+
+students
+.filter(s => s.role === "student")
+.forEach(student=>{
+
+html += `
+<div class="student">
+
+<div>
+<b>${student.name}</b><br>
+${student.id}
+</div>
+
+<div>
+
+Paid:
+
+<input
+type="number"
+placeholder="Paid"
+oninput="
+feesData['${student.id}']=this.value
+">
+
+</div>
+
+</div>
+`;
+
+});
+
+document.getElementById("students")
+.innerHTML = html;
+
+}
+
+async function saveFees(){
+
+const total =
+document.getElementById("totalFees").value;
+
+for(const studentId in feesData){
+
+const paid =
+Number(feesData[studentId]);
+
+const due =
+Number(total) - paid;
+
+await fetch("/save-fees",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+studentId,
+total,
+paid,
+due
+})
+});
+
+}
+
+alert("Fees Saved Successfully");
+
+}
+
+loadStudents();
+
+</script>
+
+</body>
+</html>

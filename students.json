@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ADMIN",
+    "name": "Admin",
+    "username": "admin",
+    "password": "samota",
+    "role": "admin"
+  },
+  {
+    "id": "SA001",
+    "name": "Rahul",
+    "username": "rahul",
+    "password": "1234",
+    "role": "student"
+  },
+  {
+    "id": "SA1780535578682",
+    "name": "Sourav Samota",
+    "username": "sourav",
+    "password": "sourav",
+    "role": "student"
+  },
+  {
+    "id": "SA1780557108228",
+    "name": "Vikash",
+    "username": "vikash",
+    "password": "vikash",
+    "role": "student"
+  },
+  {
+    "id": "SA1780644595784",
+    "name": "Dilip Sai",
+    "username": "dilip00",
+    "password": "dilip123",
+    "role": "student"
+  },
+  {
+    "id": "SA1780744437579",
+    "name": "Sonu Choudhary",
+    "username": "sonujaat",
+    "password": "sonujaat",
+    "role": "student"
+  }
+]

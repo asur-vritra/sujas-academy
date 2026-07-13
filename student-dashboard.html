@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f8ff;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h1{
+color:#1976d2;
+}
+
+.notice{
+background:#f5fbff;
+padding:10px;
+margin-bottom:10px;
+border-left:4px solid #039be5;
+border-radius:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 id="name"></h1>
+
+<div class="card">
+
+<h2>📢 Announcements</h2>
+
+<div id="notices">
+Loading...
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Attendance</h2>
+
+<p id="attendancePercent">
+Loading...
+</p>
+
+<div id="attendanceList"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Results</h2>
+
+<div id="results"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Fees Status</h2>
+
+<div id="fees"></div>
+
+</div>
+
+<script>
+
+const user =
+JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+if(!user){
+
+window.location.href="login.html";
+
+}
+
+document.getElementById("name")
+.innerText =
+"Welcome " + user.name;
+
+loadNotices();
+loadAttendance();
+loadResults();
+loadFees();
+
+async function loadNotices(){
+
+const response =
+await fetch("/notices");
+
+const notices =
+await response.json();
+
+let html = "";
+
+notices.forEach(notice=>{
+
+html += `
+<div class="notice">
+
+<b>${notice.date}</b>
+<br>
+${notice.text}
+
+</div>
+`;
+
+});
+
+document
+.getElementById("notices")
+.innerHTML =
+html || "No Notices Available";
+
+}
+
+async function loadAttendance(){
+
+const response =
+await fetch(
+"/attendance/" + user.id
+);
+
+const data =
+await response.json();
+
+let present =
+data.filter(
+a=>a.status==="Present"
+).length;
+
+let total = data.length;
+
+let percent =
+total
+?
+Math.round(
+present/total*100
+)
+:
+0;
+
+document
+.getElementById(
+"attendancePercent"
+)
+.innerHTML =
+"<b>"+percent+"%</b>";
+
+let html="";
+
+data.forEach(a=>{
+
+html +=
+`
+<p>
+${a.date}
+-
+${a.status}
+</p>
+`;
+
+});
+
+document
+.getElementById(
+"attendanceList"
+)
+.innerHTML =
+html || "No Attendance Records";
+
+}
+
+async function loadResults(){
+
+const response =
+await fetch(
+"/results/" + user.id
+);
+
+const data =
+await response.json();
+
+let html="";
+
+data.forEach(r=>{
+
+html +=
+`
+<p>
+${r.test}
+:
+${r.marks}
+</p>
+`;
+
+});
+
+document
+.getElementById(
+"results"
+)
+.innerHTML =
+html || "No Results Available";
+
+}
+
+async function loadFees(){
+
+const response =
+await fetch(
+"/fees/" + user.id
+);
+
+const data =
+await response.json();
+
+document
+.getElementById(
+"fees"
+)
+.innerHTML =
+`
+Total:
+₹${data.total || 0}
+<br><br>
+
+Paid:
+₹${data.paid || 0}
+<br><br>
+
+Due:
+₹${data.due || 0}
+`;
+
+}
+
+</script>
+
+</body>
+</html>

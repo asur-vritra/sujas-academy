@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#2196f3,#64b5f6);
+font-family:Arial;
+}
+
+.box{
+background:white;
+padding:40px;
+width:350px;
+border-radius:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:#1976d2;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Sujas Academy Login</h2>
+
+<input
+id="username"
+placeholder="Username">
+
+<input
+id="password"
+type="password"
+placeholder="Password">
+
+<button onclick="login()">
+Login
+</button>
+
+</div>
+
+<script>
+
+async function login(){
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const response =
+        await fetch("/login",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                username,
+                password
+            })
+        });
+
+    const data = await response.json();
+
+    if(!data.success){
+
+        alert("Wrong Username or Password");
+        return;
+    }
+
+    localStorage.setItem(
+        "currentUser",
+        JSON.stringify(data.user)
+    );
+
+    if(data.user.role === "admin"){
+
+        window.location.href =
+            "admin-dashboard.html";
+
+    }else{
+
+        window.location.href =
+            "student-dashboard.html";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+[
+  {
+    "studentId": "SA001",
+    "test": "mock test 1",
+    "marks": "85"
+  },
+  {
+    "studentId": "SA001",
+    "test": "Weekly test 1",
+    "date": "2026-06-05",
+    "maxMarks": "100",
+    "marks": "58"
+  },
+  {
+    "studentId": "SA1780535578682",
+    "test": "Weekly test 1",
+    "date": "2026-06-05",
+    "maxMarks": "100",
+    "marks": "74"
+  },
+  {
+    "studentId": "SA1780557108228",
+    "test": "Weekly test 1",
+    "date": "2026-06-05",
+    "maxMarks": "100",
+    "marks": "86"
+  },
+  {
+    "studentId": "SA1780640017154",
+    "test": "Weekly test 1",
+    "date": "2026-06-05",
+    "maxMarks": "100",
+    "marks": "54"
+  },
+  {
+    "studentId": "SA1780644595784",
+    "test": "Weekly test 1",
+    "date": "2026-06-05",
+    "maxMarks": "100",
+    "marks": "13"
+  },
+  {
+    "studentId": "SA1780744437579",
+    "test": "Weekly test 1",
+    "date": "2026-06-06",
+    "maxMarks": "100",
+    "marks": "100"
+  }
+]
