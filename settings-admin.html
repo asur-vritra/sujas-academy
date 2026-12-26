@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Settings</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef5ff;padding:20px;max-width:700px;margin:auto}
+h1{color:#1565c0}
+.box,.course{background:white;padding:16px;border-radius:12px;margin-bottom:16px;border:1px solid #ddd}
+label{display:block;margin-bottom:10px}
+input,textarea{width:100%;padding:10px;margin-top:4px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{padding:10px 15px;border:none;border-radius:8px;background:#1976d2;color:white;cursor:pointer}
+.del{background:#d32f2f}
+</style>
+</head>
+<body>
+<button onclick="location.href='admin-dashboard.html'">← Dashboard</button>
+<h1>Website Settings</h1>
+<div class="box">
+<label>Website name<input id="name"></label>
+<label>Homepage heading<input id="headline"></label>
+<label>Tagline<input id="tagline"></label>
+<label>Features (one per line: Title | Details)<textarea rows=6 id="pillars"></textarea></label>
+<label>Why choose us (one per line)<textarea rows=6 id="why"></textarea></label>
+<label>Admissions text<input id="admissions"></label>
+<label>Address<input id="address"></label>
+<label>Phone (footer)<input id="phone"></label>
+</div>
+<h2>Courses and prices</h2>
+<div id="courses"></div>
+<button onclick="addCourse()">Add course</button>
+<div class="box" style="margin-top:16px">
+<label>Admin password<input type="password" id="adminPassword"></label>
+<button id="save" onclick="save()" disabled>Save settings</button>
+</div>
+<script>
+const keys=['name', 'headline', 'tagline', 'pillars', 'why', 'admissions', 'address', 'phone'];
+const $=id=>document.getElementById(id);
+function addCourse(c={}){
+const d=document.createElement("div");
+d.className="course";
+d.innerHTML='<label>Course name<input class="n"></label><label>Details<input class="d"></label><label>Price (₹ per year, 0 hides it)<input class="p" type="number" min="0"></label><button class="del">Delete course</button>';
+d.querySelector(".n").value=c.name||"";
+d.querySelector(".d").value=c.description||"";
+d.querySelector(".p").value=c.price||0;
+d.querySelector(".del").onclick=()=>d.remove();
+$("courses").appendChild(d);
+}
+async function load(){
+const s=await (await fetch("/settings")).json();
+keys.forEach(k=>$(k).value=s[k]);
+s.courses.forEach(addCourse);
+$("save").disabled=false;
+}
+async function save(){
+const settings={};
+keys.forEach(k=>settings[k]=$(k).value);
+settings.courses=[...document.querySelectorAll(".course")].map(d=>({
+name:d.querySelector(".n").value,
+description:d.querySelector(".d").value,
+price:d.querySelector(".p").value
+}));
+const res=await fetch("/save-settings",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({adminPassword:$("adminPassword").value,settings})});
+const data=await res.json();
+alert(data.success?"Settings saved":data.message||"Save failed");
+}
+load();
+</script>
+</body>
+</html>

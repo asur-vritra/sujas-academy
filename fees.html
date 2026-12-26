@@ -58,6 +58,10 @@ margin-top:20px;
 
 <div class="box">
 
+<p><label>Course:</label>
+<select id="course" onchange="if(this.value>0) document.getElementById('totalFees').value=this.value"><option value="">Choose a course</option></select>
+<a href="settings-admin.html">Edit courses and prices</a></p>
+
 <label>Total Fees For All Students:</label>
 <input
 id="totalFees"
@@ -156,6 +160,11 @@ alert("Fees Saved Successfully");
 }
 
 loadStudents();
+
+fetch("/settings").then(r=>r.json()).then(s=>{
+s.courses.forEach(c=>document.getElementById("course")
+.add(new Option(c.name+" (₹"+c.price+")",c.price)));
+});
 
 </script>
 

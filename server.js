@@ -1,10 +1,33 @@
 const express = require("express");
 const path = require("path");
-const fs = require("fs");
+const fs = require("./store"); // data is saved in Supabase
 
 const app = express();
 
 app.use(express.json());
+// data files and server code must not be downloadable
+app.use((req, res, next) => {
+    let p;
+    try { p = decodeURIComponent(req.path).toLowerCase(); } catch { return res.sendStatus(400); }
+    if (/\.(json|sql)\/*$|(server|store)\.js|node_modules/.test(p)) return res.sendStatus(404);
+    next();
+});
+
+// reply to a change only after Supabase has saved it
+app.use((req, res, next) => {
+    const send = res.json.bind(res);
+    res.json = body => {
+        if (req.method !== "POST") return send(body);
+        fs.flush().then(() => send(body), err => {
+            console.log(err.message);
+            res.status(500);
+            send({ success: false, message: "Data could not be saved" });
+        });
+        return res;
+    };
+    next();
+});
+
 app.use(express.static(__dirname));
 
 app.get("/", (req, res) => {
@@ -613,12 +636,70 @@ res.json({
 });
 
 
+/* SITE SETTINGS (settings.json) */
+const SETTINGS_FILE = path.join(__dirname, "settings.json");
+const DEFAULTS = {
+  name: "LAKSHYora",
+  headline: "Learn technology by building it",
+  tagline: "Mentorship, virtual labs, robotics, software, hardware, ethical hacking and career guidance.",
+  pillars: "We explain clearly | Every topic in simple language with real examples\nWe show first | Your mentor does the experiment or code in front of you\nYou do the practical | Then you try it yourself, step by step\nWe check your work | We review what you made and help you improve it\nWe solve your doubts | Ask as many times as you need\nWe guide your career | Find your interest and plan your next step",
+  courses: [
+    { name: "AI Coding", description: "Learn Python and build your own AI projects.", price: 0 },
+    { name: "Virtual Chemistry Lab", description: "Run experiments on screen and see reactions safely.", price: 0 },
+    { name: "Virtual Hardware Lab", description: "Build circuits and program Arduino without buying parts.", price: 0 },
+    { name: "Robotics", description: "Design, code and test robots step by step.", price: 0 },
+    { name: "Ethical Hacking", description: "Cyber security basics, practised legally.", price: 0 },
+    { name: "Career Guidance", description: "Mentorship to choose your path and plan it.", price: 0 }
+  ],
+  why: "Learning by doing, not only reading\nLive demonstration before every practical\nHands-on practice in virtual labs\nPersonal attention and doubt solving\nFriendly mentors for Classes 8 to 12\nProjects you can show with pride",
+  admissions: "Admissions Open 2026-27",
+  address: "Your Address Here",
+  phone: "+91 7737354278"
+};
+
+function readSettings() {
+  if (!fs.existsSync(SETTINGS_FILE)) return DEFAULTS;
+  const saved = JSON.parse(fs.readFileSync(SETTINGS_FILE, "utf8") || "{}");
+  // text saved by an earlier version of the site gives way to the new text; your own edits stay
+  if (String(saved.why || "").replace(/\r/g, "").startsWith("Weekly Mock Tests\nParent Progress Tracking")) delete saved.why;
+  if (String(saved.pillars || "").startsWith("Mentorship | One-to-one guidance and doubt solving")) delete saved.pillars;
+  if ((saved.courses || []).some(c => c.name === "Navodaya Preparation") && saved.courses.some(c => c.name === "Sainik School Preparation")) delete saved.courses;
+  return { ...DEFAULTS, ...saved };
+}
+
+app.get("/settings", (req, res) => res.json(readSettings()));
+
+app.post("/save-settings", (req, res) => {
+  const users = JSON.parse(fs.readFileSync(path.join(__dirname, "students.json"), "utf8"));
+  const admin = users.find(u => u.id === "ADMIN");
+  if (!admin || admin.password !== req.body.adminPassword)
+    return res.json({ success: false, message: "Wrong admin password" });
+
+  const input = req.body.settings || {};
+  const clean = readSettings();
+  for (const key of Object.keys(DEFAULTS)) {
+    if (key !== "courses" && typeof input[key] === "string") clean[key] = input[key].trim();
+  }
+  if (Array.isArray(input.courses)) {
+    clean.courses = input.courses
+      .filter(c => c && String(c.name || "").trim())
+      .map(c => ({
+        name: String(c.name).trim(),
+        description: String(c.description || "").trim(),
+        price: Math.max(0, Number(c.price) || 0)
+      }));
+  }
+  clean.name = clean.name || DEFAULTS.name;
+  fs.writeFileSync(SETTINGS_FILE, JSON.stringify(clean, null, 2));
+  res.json({ success: true });
+});
+
+
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-
-    console.log(
-        "SERVER RUNNING ON PORT " + PORT
-    );
-
+fs.init().then(() => {
+    app.listen(PORT, () => console.log("SERVER RUNNING ON PORT " + PORT));
+}).catch(err => {
+    console.log("STARTUP FAILED: " + err.message);
+    process.exit(1);
 });

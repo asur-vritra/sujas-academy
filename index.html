@@ -3,113 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sujas Academy</title>
-
+<title>LAKSHYora</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
-}
-
-body{
-    background:#f4f8ff;
-}
-
-header{
-    background:#0d6efd;
-    color:white;
-    padding:15px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.logo{
-    font-size:28px;
-    font-weight:bold;
-}
-
-.login-btn{
-    background:white;
-    color:#0d6efd;
-    padding:10px 18px;
-    text-decoration:none;
-    border-radius:8px;
-    font-weight:bold;
-}
-
-.hero{
-    background:linear-gradient(135deg,#0d6efd,#5ea6ff);
-    color:white;
-    text-align:center;
-    padding:100px 20px;
-}
-
-.hero h1{
-    font-size:60px;
-    margin-bottom:20px;
-}
-
-.hero p{
-    font-size:22px;
-    margin-bottom:25px;
-}
-
-.hero a{
-    background:white;
-    color:#0d6efd;
-    padding:15px 25px;
-    text-decoration:none;
-    border-radius:10px;
-    font-weight:bold;
-}
-
-.section{
-    padding:60px 20px;
-    text-align:center;
-}
-
-.section h2{
-    color:#0d6efd;
-    margin-bottom:30px;
-}
-
-.cards{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:20px;
-}
-
-.card{
-    background:white;
-    width:280px;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 0 15px rgba(0,0,0,.1);
-}
-
-.highlight{
-    background:#0d6efd;
-    color:white;
-    padding:60px 20px;
-    text-align:center;
-}
-
-.highlight p{
-    margin:10px 0;
-}
-
-footer{
-    background:#111827;
-    color:white;
-    text-align:center;
-    padding:30px;
-}
-
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Source Sans 3",Arial,sans-serif;font-size:17px;color:#1d2943;background:#fff;line-height:1.6}
+h1,h2,h3,.logo{font-family:Poppins,Arial,sans-serif;line-height:1.2;color:#102a5c}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+.strip{background:#102a5c;color:#fff;text-align:center;font-size:14px;padding:7px 12px}
+header{border-bottom:3px solid #ff8a1f}
+header .wrap{display:flex;align-items:center;gap:28px;padding-top:14px;padding-bottom:14px}
+.logo{font-size:26px;font-weight:700}
+nav{display:flex;gap:24px;margin-left:auto}
+nav a{color:#1d2943;text-decoration:none;font-weight:600}
+.btn{display:inline-block;background:#1756d6;color:#fff;padding:11px 26px;border-radius:6px;text-decoration:none;font-weight:700}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.tag{color:#b85600;font-weight:700}
+h1{font-size:clamp(32px,4.6vw,52px);margin:8px 0 16px}
+.hero p{margin-bottom:22px}
+.hero img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:18px;box-shadow:0 20px 50px #102a5c33}
+.band{background:#f2f6fd;padding:60px 0}
+section.plain{padding:60px 0}
+h2{font-size:30px;text-align:center;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:#fff;border:1px solid #dbe4f5;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px #102a5c12}
+.card img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover}
+.card h3,.card p{padding:0 20px}
+.card h3{margin:16px 0 6px;font-size:21px}
+.card p{margin-bottom:18px}
+.price{color:#1756d6;font-weight:700;font-size:20px}
+.pillar,.path{background:#fff;border:1px solid #dbe4f5;border-top:4px solid #1756d6;border-radius:10px;padding:20px}
+.path{border-top-color:#ff8a1f}
+ul{list-style:none;columns:2 280px;max-width:760px;margin:auto}
+li{padding:7px 0}
+li:before{content:"✔ ";color:#1756d6}
+footer{background:#102a5c;color:#fff;text-align:center;padding:44px 20px 100px}
+footer h2{color:#fff}
+@media(max-width:800px){.hero{grid-template-columns:1fr}nav{display:none}header .btn{margin-left:auto}}
 .whatsapp{
     position:fixed;
     bottom:20px;
@@ -122,107 +53,24 @@ footer{
     font-weight:bold;
 }
 
+.plain{padding:60px 0}
+.topics{columns:1;margin-top:8px}
+.topics li{padding:3px 0}
 </style>
 </head>
-
 <body>
-
-<header>
-
-<div class="logo">
-SUJAS ACADEMY
-</div>
-
-</header>
-
-<section class="hero">
-
-<h1>SUJAS ACADEMY</h1>
-
-<p>
-Navodaya & Sainik School Entrance Preparation
-</p>
-
-<a href="login.html">
-Login
-</a>
-
-</section>
-
-<section class="section">
-
-<h2>Our Courses</h2>
-
-<div class="cards">
-
-<div class="card">
-<h3>Navodaya Preparation</h3>
-<p>
-Complete preparation for Navodaya Entrance Exam.
-</p>
-</div>
-
-<div class="card">
-<h3>Sainik School Preparation</h3>
-<p>
-Special coaching for AISSEE & Sainik School.
-</p>
-</div>
-
-<div class="card">
-<h3>Foundation Batch</h3>
-<p>
-Strong basics with weekly tests and study material.
-</p>
-</div>
-
-</div>
-
-</section>
-
-<section class="section">
-
-<h2>Fee Structure</h2>
-
-<div class="cards">
-
-<div class="card">
-<h3>Navodaya Batch</h3>
-<p>₹15,000 / Year</p>
-</div>
-
-<div class="card">
-<h3>Sainik Batch</h3>
-<p>₹18,000 / Year</p>
-</div>
-
-</div>
-
-</section>
-
-<section class="highlight">
-
-<h2>Why Choose Sujas Academy?</h2>
-
-<p>✓ Weekly Mock Tests</p>
-<p>✓ Parent Progress Tracking</p>
-<p>✓ Daily Practice Questions</p>
-<p>✓ Attendance Monitoring</p>
-<p>✓ Notes & Study Material</p>
-
-</section>
-
-<footer>
-
-<h2>Admissions Open 2026-27</h2>
-
-<br>
-
-<p>Your Address Here</p>
-
-<p>+91 7737354278</p>
-
-</footer>
+<div class="strip" data-s="admissions"></div>
+<header><div class="wrap"><div class="logo" data-s="name">LAKSHYora</div><nav><a href="#courses-section">Courses</a><a href="#workshop">Workshop</a><a href="#steps">How it works</a><a href="#contact">Contact</a></nav><a class="btn" href="login.html">Login</a></div></header>
+<main>
+<div class="wrap hero"><div><div class="tag">Technology workshops for Classes 8 to 12</div><h1 data-s="headline"></h1><p data-s="tagline"></p><a class="btn" href="#courses-section">Explore courses</a></div>
+<img src="images/hero.jpg" onerror="this.onerror=null;this.src='images/hero.svg'" alt="Students' robotics and coding illustration"></div>
+<div class="band" id="courses-section"><div class="wrap"><h2>Workshop courses and labs</h2><div class="grid" id="courses"></div></div></div>
+<section class="plain" id="workshop"><div class="wrap"><h2>What you will learn in the workshop</h2><div class="grid"><div class="path"><h3>AI Coding</h3><ul class="topics"><li>Python basics</li><li>How AI learns from data</li><li>Build a simple chatbot</li></ul></div><div class="path"><h3>Ethical Hacking</h3><ul class="topics"><li>Strong passwords and online safety</li><li>How to spot phishing</li><li>Practice only in safe, permitted labs</li></ul></div><div class="path"><h3>Virtual Chemistry Lab</h3><ul class="topics"><li>Acids, bases and indicators</li><li>Virtual titration</li><li>Lab safety rules</li></ul></div><div class="path"><h3>Virtual Hardware Lab</h3><ul class="topics"><li>LEDs, resistors and circuits</li><li>Arduino programming</li><li>Sensors and buzzers</li></ul></div><div class="path"><h3>Robotics</h3><ul class="topics"><li>Motors and movement</li><li>Obstacle sensing</li><li>Team robot challenge</li></ul></div><div class="path"><h3>Career Guidance</h3><ul class="topics"><li>Discover your interests</li><li>Streams and courses</li><li>One-to-one mentorship</li></ul></div></div></div></section>
+<div class="band" id="steps"><div class="wrap"><h2>How the workshop works</h2><div class="grid"><div class="pillar"><h3>1. Learn</h3><p>A mentor explains the idea with real examples.</p></div><div class="pillar"><h3>2. Try</h3><p>Practise it in a virtual lab.</p></div><div class="pillar"><h3>3. Build</h3><p>Make your own small project.</p></div><div class="pillar"><h3>4. Share</h3><p>Show your work and get feedback.</p></div></div></div></div>
+<div class="plain"><div class="wrap"><h2>How we help you grow</h2><div class="grid" id="pillars"></div></div></div>
+<section class="plain"><div class="wrap"><h2>Why choose <span data-s="name">LAKSHYora</span></h2><ul id="why"></ul></div></section>
+</main>
+<footer id="contact"><h2 data-s="name">LAKSHYora</h2><p data-s="address"></p><p data-s="phone"></p></footer>
 
 <a
 href="https://wa.me/917737354278"
@@ -230,6 +78,39 @@ class="whatsapp"
 target="_blank">
 WhatsApp
 </a>
-
+<script>
+const $=id=>document.getElementById(id);
+function add(parent,tag,text,cls){
+const e=document.createElement(tag);
+e.textContent=text||"";
+if(cls) e.className=cls;
+parent.appendChild(e);
+return e;
+}
+const lines=t=>t.split("\n").filter(x=>x.trim());
+// built-in text, so the page is complete even when opened as a file
+const BUILTIN={"name":"LAKSHYora","headline":"Learn technology by building it","tagline":"Mentorship, virtual labs, robotics, software, hardware, ethical hacking and career guidance.","pillars":"We explain clearly | Every topic in simple language with real examples\nWe show first | Your mentor does the experiment or code in front of you\nYou do the practical | Then you try it yourself, step by step\nWe check your work | We review what you made and help you improve it\nWe solve your doubts | Ask as many times as you need\nWe guide your career | Find your interest and plan your next step","courses":[{"name":"AI Coding","description":"Learn Python and build your own AI projects.","price":0},{"name":"Virtual Chemistry Lab","description":"Run experiments on screen and see reactions safely.","price":0},{"name":"Virtual Hardware Lab","description":"Build circuits and program Arduino without buying parts.","price":0},{"name":"Robotics","description":"Design, code and test robots step by step.","price":0},{"name":"Ethical Hacking","description":"Cyber security basics, practised legally.","price":0},{"name":"Career Guidance","description":"Mentorship to choose your path and plan it.","price":0}],"why":"Learning by doing, not only reading\nLive demonstration before every practical\nHands-on practice in virtual labs\nPersonal attention and doubt solving\nFriendly mentors for Classes 8 to 12\nProjects you can show with pride","admissions":"Admissions Open 2026-27","address":"Your Address Here","phone":"+91 7737354278"};
+function render(s){
+["pillars","courses","why"].forEach(id=>$(id).textContent="");
+document.title=s.name;
+document.querySelectorAll("[data-s]").forEach(e=>e.textContent=s[e.dataset.s]);
+lines(s.pillars).forEach(l=>{
+const [title,...text]=l.split("|");
+const d=add($("pillars"),"div","","pillar");
+add(d,"h3",title.trim()); add(d,"p",text.join("|").trim());
+});
+s.courses.forEach(x=>{
+const d=add($("courses"),"div","","card");
+const pic=add(d,"img");
+const key=[["chem","chem"],["hardware","hardware"],["robot","robot"],["hack","security"],["secur","security"],["career","career"]].find(k=>x.name.toLowerCase().includes(k[0]));
+pic.src="images/"+(key?key[1]:"ai")+".svg"; pic.alt="";
+add(d,"h3",x.name); add(d,"p",x.description);
+if(x.price) add(d,"p","₹"+x.price.toLocaleString("en-IN")+" / Year","price");
+});
+lines(s.why).forEach(l=>add($("why"),"li",l));
+}
+render(BUILTIN);
+fetch("/settings").then(r=>r.ok?r.json():Promise.reject()).then(render).catch(()=>{});
+</script>
 </body>
 </html>
